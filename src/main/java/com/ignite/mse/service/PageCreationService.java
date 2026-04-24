@@ -1,0 +1,159 @@
+package com.ignite.mse.service;
+
+import com.ignite.mse.dto.CreatePageResponse;
+import com.ignite.mse.dto.FieldDefinition;
+import com.ignite.mse.dto.PrepareTemplateResponse;
+import com.ignite.mse.exception.ApiException;
+import com.ignite.mse.model.FeedEntry;
+import java.net.URI;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+
+@Service
+public class PageCreationService {
+
+    private final AtomFeedClient feedClient;
+    private final VdfInspector vdfInspector;
+    private final TemplateFieldDefinitionExtractor fieldExtractor;
+    private final VdfPayloadBuilder payloadBuilder;
+    private final ElementCreationClient elementClient;
+
+    public PageCreationService(
+            AtomFeedClient feedClient,
+            VdfInspector vdfInspector,
+            TemplateFieldDefinitionExtractor fieldExtractor,
+            VdfPayloadBuilder payloadBuilder,
+            ElementCreationClient elementClient) {
+        this.feedClient = feedClient;
+        this.vdfInspector = vdfInspector;
+        this.fieldExtractor = fieldExtractor;
+        this.payloadBuilder = payloadBuilder;
+        this.elementClient = elementClient;
+    }
+
+    public PrepareTemplateResponse prepareTemplateForPageCreation(FeedEntry templateEntry) {
+        String directVdf = feedClient.firstLink(templateEntry.links(), null, null, "vdf");
+        if (directVdf == null) {
+            directVdf = feedClient.firstLink(templateEntry.links(), null, "vdf", null);
+        }
+
+        String templateXml = templateEntry.xml();
+        if (directVdf == null) {
+            String entryUrl = feedClient.firstLink(templateEntry.links(), "self", "type=entry", null);
+            if (entryUrl == null) {
+                entryUrl = feedClient.firstLink(templateEntry.links(), "edit", "type=entry", null);
+            }
+            if (entryUrl == null) {
+                entryUrl = feedClient.firstLink(templateEntry.links(), "alternate", "type=feed", null);
+            }
+            if (entryUrl != null) {
+                templateXml = feedClient.getText(entryUrl, "application/atom+xml");
+                directVdf = vdfInspector.findVdfLinkInXml(templateXml);
+            }
+        }
+
+        if (directVdf == null || directVdf.isBlank()) {
+            throw new ApiException(HttpStatus.BAD_GATEWAY, "Could not locate a VDF link for the selected template.");
+        }
+
+        String baseLink = feedClient.firstLink(templateEntry.links(), "alternate", null, null);
+        String vdfUrl = URI.create(baseLink == null ? "" : baseLink).resolve(directVdf).toString();
+        String vdfXml = fetchVdf(vdfUrl);
+        List<FieldDefinition> fields = fieldExtractor.extractFields(vdfXml);
+        String modelUri = extractModelUri(vdfXml, vdfUrl);
+        if (modelUri.isBlank()) {
+            throw new ApiException(HttpStatus.BAD_GATEWAY, "Could not determine model URI from the returned VDF.");
+        }
+
+        return new PrepareTemplateResponse(templateXml, vdfUrl, vdfXml, fields, modelUri);
+    }
+
+    public CreatePageResponse createPage(String elementCollectionUri, String modelUri, Map<String, String> fieldValues, String templateName) {
+        if (elementCollectionUri == null || elementCollectionUri.isBlank()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Element collection URI is missing for the selected show.");
+        }
+        if (!elementCollectionUri.contains("/element_collection/")) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Create page must POST to an Element Collection URI.");
+        }
+        if (modelUri == null || !modelUri.contains("/models/vdf/")) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Invalid model URI: expected a /models/vdf/ URI.");
+        }
+
+        String slug = buildSlug(templateName);
+        String payloadXml = payloadBuilder.buildPayload(modelUri, fieldValues);
+        AtomFeedClient.HttpExchangeResponse response = elementClient.postElement(elementCollectionUri, payloadXml, slug);
+        return new CreatePageResponse(
+                response.statusCode(),
+                response.location(),
+                response.body(),
+                payloadXml,
+                slug);
+    }
+
+    private String extractModelUri(String vdfXml, String vdfUrl) {
+        List<String> candidates = new ArrayList<>();
+        candidates.add(vdfUrl);
+
+        try {
+            Document document = XmlSupport.parse(vdfXml, vdfUrl);
+            Element root = document.getDocumentElement();
+            String model = root.getAttribute("model").trim();
+            if (!model.isBlank()) {
+                candidates.add(URI.create(vdfUrl).resolve(model).toString());
+            }
+
+            NodeList nodes = document.getElementsByTagName("*");
+            for (int index = 0; index < nodes.getLength(); index++) {
+                Node node = nodes.item(index);
+                if (!(node instanceof Element element) || !"link".equals(XmlSupport.localName(element))) {
+                    continue;
+                }
+                String rel = element.getAttribute("rel").trim().toLowerCase();
+                String href = element.getAttribute("href").trim();
+                if (!href.isBlank() && List.of("master_template", "alternate", "self", "related").contains(rel)) {
+                    candidates.add(URI.create(vdfUrl).resolve(href).toString());
+                }
+            }
+        } catch (RuntimeException ignored) {
+        }
+
+        for (String candidate : candidates) {
+            String normalized = normalizeModelUri(candidate);
+            if (isValidVdfModelUri(normalized)) {
+                return normalized;
+            }
+        }
+        return "";
+    }
+
+    private String normalizeModelUri(String uri) {
+        if (uri == null || uri.isBlank()) {
+            return "";
+        }
+        return uri.replace("/models/master_template/", "/models/vdf/");
+    }
+
+    private boolean isValidVdfModelUri(String uri) {
+        return uri != null && uri.contains("/models/vdf/");
+    }
+
+    private String buildSlug(String templateName) {
+        String base = templateName == null || templateName.isBlank() ? "Untitled" : templateName.trim();
+        return "5" + base;
+    }
+
+    private String fetchVdf(String vdfUrl) {
+        try {
+            return feedClient.getText(vdfUrl, "*/*");
+        } catch (RuntimeException exception) {
+            return feedClient.getText(vdfUrl, "application/xml");
+        }
+    }
+}

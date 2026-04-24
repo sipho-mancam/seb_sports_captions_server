@@ -1,0 +1,24 @@
+{
+   "home_team_name": 2011,
+   "away_team_name": 2012,
+   "score_comb": {
+        "field": 2013,
+        "delimiter": "-",
+        "scores": [
+            "home_team",
+            "away_team"
+        ]
+   },
+   "stats_list": {
+        "list_item":["value", "description", "value"],
+        "list":[
+            [3012, 3011, 3013 ],
+            [3022, 3021, 3023 ],
+            [3032, 3031, 3033 ],
+            [3042, 3041, 3043 ],
+            [3052, 3051, 3053 ],
+            [3062, 3061, 3063 ],
+            [3072, 3071, 3073 ]
+        ]
+   }
+}

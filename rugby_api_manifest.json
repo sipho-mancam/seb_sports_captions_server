@@ -1,0 +1,73 @@
+{
+    "source": "https://api.rugbyviz.com/rugby/v1/",
+    "sourceType":"API",
+    "dataTypes":[
+        "Log",
+        "Match Stats",
+        "Player Stats",
+        "Team Sheets",
+        "Player Top 10 Scores",
+        "Head to Head",
+        "Team Top Stats",
+        "Fixtures",
+        "Results",
+        "Season Stats"
+    ],
+    "Log":{
+       "types":[
+            "standings",
+            "roundStandings"
+       ],
+       "standings":{
+            "endpoint": "standing/search"
+       },
+        "roundStandings":{
+            "endpoint": "roundstanding/search"
+        } 
+    },
+    "Match Stats":{
+        "types":[
+            "core",
+            "all"
+        ],
+        "core":{
+            "endpoint": "matchstats/{matchId}?stat_detail=core"
+        },
+        "all":{
+            "endpoint": "matchstats/{matchId}"
+        }
+    },
+    "Player Stats":{
+        "endpoint": "matchstats/{matchId}"
+    },
+    "Team Sheets":{
+        "endpoint": "event/{matchId}/lineups"
+    },
+    "Player Top 10 Scores":{
+        "endpoint": "playertop10stats"
+    },
+    "Head to Head":{
+        "endpoint": "headtohead/{matchId}"
+    },
+    "Team Top Stats":{
+        "endpoint": "teamtopstats"
+    },
+    "Fixtures":{
+        "endpoint": "match/search"
+    },
+    "Results":{
+        "endpoint": "match/{matchId}"
+    },
+    "Season Stats":{
+        "types":[
+            "player",
+            "team"
+        ],
+        "player":{
+            "endpoint": "seasonstats?playerId={playerId}"
+        },
+        "team":{
+            "endpoint": "seasonstats"
+        }
+    }
+}

@@ -1,0 +1,31 @@
+spring:
+    application:
+        name: Sports Caption Server
+    datasource:
+        url: ${MYSQL_URL:jdbc:mysql://localhost:3306/sports_captions?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+        username: ${MYSQL_USERNAME:root}
+        password: ${MYSQL_PASSWORD:root}
+        driver-class-name: com.mysql.cj.jdbc.Driver
+    jpa:
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                dialect: org.hibernate.dialect.MySQLDialect
+        open-in-view: false
+
+rugbyviz:
+    api:
+        base-url: ${RUGBYVIZ_API_BASE_URL:https://api.rugbyviz.com}
+        tournaments-path: ${RUGBYVIZ_TOURNAMENTS_PATH:/api/tournaments}
+        match-search-path: ${RUGBYVIZ_MATCH_SEARCH_PATH:/rugby/v1/match/search}
+        match-stats-path: ${RUGBYVIZ_MATCH_STATS_PATH:/rugby/v1/matchstats/{matchId}}
+        username: ${RUGBYVIZ_API_USERNAME:seb4vision}
+        password: ${RUGBYVIZ_API_PASSWORD:zx8mjeut}
+        bearer-token: ${RUGBYVIZ_API_BEARER_TOKEN:}
+
+mse:
+    client:
+        timeout-seconds: ${MSE_CLIENT_TIMEOUT_SECONDS:20}
+        root-directory-url: ${MSE_CLIENT_ROOT_DIRECTORY_URL:http://localhost:8580/directory/}
+

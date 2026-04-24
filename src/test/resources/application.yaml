@@ -1,0 +1,10 @@
+spring:
+    autoconfigure:
+        exclude:
+            - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+            - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+
+mse:
+    client:
+        timeout-seconds: 20
+        root-directory-url: http://localhost:8580/directory/

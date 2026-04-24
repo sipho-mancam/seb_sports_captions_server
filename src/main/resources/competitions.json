@@ -1,0 +1,931 @@
+[
+  {
+    "id": 2103,
+    "seasonName": "Celtic Challenge",
+    "name": "Celtic Challenge",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1026,
+    "seasonName": "European Challenge Cup",
+    "name": "EPCR Challenge Cup",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1008,
+    "seasonName": "European Cup",
+    "name": "EPCR Champions Cup",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1051,
+    "seasonName": "Elior Champ Rugby",
+    "name": "Eng Championship Men's",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1011,
+    "seasonName": "Gallagher PREM",
+    "name": "Eng Premiership Men's",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1095,
+    "seasonName": "Premiership Women's Rugby",
+    "name": "Eng Premiership Women's Rugby",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1000,
+    "seasonName": "Evaluation",
+    "name": "Evaluation",
+    "seasons": [
+      {
+        "id": 202401,
+        "name": "2024/25"
+      },
+      {
+        "id": 202500,
+        "name": "2025"
+      },
+      {
+        "id": 202501,
+        "name": "2025/26"
+      },
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1002,
+    "seasonName": "Top 14",
+    "name": "FRA Championship",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2142,
+    "seasonName": "Espoirs Elite",
+    "name": "FRA Espoirs Elite",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1013,
+    "seasonName": "France Pro D2",
+    "name": "FRA Pro D2",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1091,
+    "seasonName": "World Club Challenge",
+    "name": "IRL World Club Challenge",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1007,
+    "seasonName": "Italian Championship",
+    "name": "ITA Championship",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1021,
+    "seasonName": "Inter-Services Tournament",
+    "name": "Inter-Services",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2062,
+    "seasonName": "International",
+    "name": "International Men's",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2091,
+    "seasonName": "U20 International",
+    "name": "International Men's U20 ",
+    "seasons": [
+      {
+        "id": 202500,
+        "name": "2025"
+      }
+    ]
+  },
+  {
+    "id": 2066,
+    "seasonName": "Women's International",
+    "name": "International Women's ",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2125,
+    "seasonName": "U18 Internationals",
+    "name": "Internationals Men's U18 ",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1489,
+    "seasonName": "U19 Internationals",
+    "name": "Internationals Men's U19",
+    "seasons": [
+      {
+        "id": 202500,
+        "name": "2025"
+      },
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2137,
+    "seasonName": "Women's U18 Internationals",
+    "name": "Internationals Women's U18 ",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2074,
+    "seasonName": "Japan RL One Division 1",
+    "name": "Japan Rugby League One (D1)",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2078,
+    "seasonName": "Japan RL One Division 2",
+    "name": "Japan Rugby League One (D2)",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2079,
+    "seasonName": "Japan RL One Division 3",
+    "name": "Japan Rugby League One (D3)",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1174,
+    "seasonName": "Major League Rugby",
+    "name": "Major League Rugby",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2104,
+    "seasonName": "Nairobi 7s",
+    "name": "Men's Sevens Challenger Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2104,
+    "seasonName": "Montevideo 7s",
+    "name": "Men's Sevens Challenger Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2104,
+    "seasonName": "Sao Paulo 7s",
+    "name": "Men's Sevens Challenger Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1142,
+    "seasonName": "Varsity Match",
+    "name": "Men's Varsity Match ",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1025,
+    "seasonName": "NRL",
+    "name": "NRL",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2126,
+    "seasonName": "Non-Cap Friendlies",
+    "name": "Non-Cap Friendlies Men's",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2127,
+    "seasonName": "Women's Non-Cap Friendlies",
+    "name": "Non-Cap Friendlies Women's ",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1392,
+    "seasonName": "Oceania Women's Championship",
+    "name": "Oceania Women's Championship",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1457,
+    "seasonName": "Other Matches",
+    "name": "Other matches",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2075,
+    "seasonName": "Other matches (Women)",
+    "name": "Other matches (Women)",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2070,
+    "seasonName": "Pacific Four Series",
+    "name": "Pacific Four Series",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1019,
+    "seasonName": "RL Challenge Cup",
+    "name": "RFL Challenge Cup",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1004,
+    "seasonName": "Super League",
+    "name": "RFL Super League",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1010,
+    "seasonName": "RFU Regional 1 North East",
+    "name": "RFU Division 5 North",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1030,
+    "seasonName": "National One",
+    "name": "RFU National 1",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2084,
+    "seasonName": "National 2 East",
+    "name": "RFU National 2 East",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1049,
+    "seasonName": "National 2 North",
+    "name": "RFU National 2 North",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2085,
+    "seasonName": "National 2 West",
+    "name": "RFU National 2 West",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1297,
+    "seasonName": "PREM Rugby Cup",
+    "name": "RFU Premiership Cup Men's",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1134,
+    "seasonName": "PREM U18 Academy",
+    "name": "RFU Premiership U18 Men's",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1119,
+    "seasonName": "Rugby Europe Championship",
+    "name": "Rugby Europe Championship",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1139,
+    "seasonName": "Rugby Europe Championship D1",
+    "name": "Rugby Europe Championship D1",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1012,
+    "seasonName": "Rugby Europe Championship D2",
+    "name": "Rugby Europe Championship D2",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2065,
+    "seasonName": "Rugby Europe Super Cup",
+    "name": "Rugby Europe Super Cup",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2080,
+    "seasonName": "Rugby Europe Women Trophy",
+    "name": "Rugby Europe Women Trophy",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1069,
+    "seasonName": "Rugby Europe Women's",
+    "name": "Rugby Europe Women's",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2129,
+    "seasonName": "Rugby Europe Women's Conference",
+    "name": "Rugby Europe Women's Conference",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2109,
+    "seasonName": "SA Cup",
+    "name": "SA Cup",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2148,
+    "seasonName": "SA U23 Cup",
+    "name": "SA U23 Cup",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2130,
+    "seasonName": "Women’s Super League One",
+    "name": "SA Women's Premier Division",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2144,
+    "seasonName": "Dubai 7s",
+    "name": "SVNS Qualifier Men's ",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2145,
+    "seasonName": "Women's Dubai 7s",
+    "name": "SVNS Qualifier Women's ",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2086,
+    "seasonName": "Shute Shield",
+    "name": "Shute Shield",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1326,
+    "seasonName": "6 Nations Festival",
+    "name": "Six Nations Festival",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2138,
+    "seasonName": "Women's 6 Nations Festival",
+    "name": "Six Nations Festival Women's",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1055,
+    "seasonName": "Six Nations",
+    "name": "Six Nations Men's ",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1062,
+    "seasonName": "Six Nations U20",
+    "name": "Six Nations Men's U20",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2120,
+    "seasonName": "Womens Six Nations U21",
+    "name": "Six Nations Summer Series Women's",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1106,
+    "seasonName": "Women's Six Nations",
+    "name": "Six Nations Women's ",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1284,
+    "seasonName": "Super Rugby Americas",
+    "name": "Super Rugby Americas",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 1020,
+    "seasonName": "Super Rugby Pacific",
+    "name": "Super Rugby Men's",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2147,
+    "seasonName": "Tri-Nations Challenge 7s",
+    "name": "Tri-Nations Challenge",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1068,
+    "seasonName": "United Rugby Championship",
+    "name": "United Rugby Championship",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1006,
+    "seasonName": "Cape Town 7s",
+    "name": "WR Men's Sevens Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1006,
+    "seasonName": "Singapore 7s",
+    "name": "WR Men's Sevens Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1006,
+    "seasonName": "Perth 7s",
+    "name": "WR Men's Sevens Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1006,
+    "seasonName": "Vancouver 7s",
+    "name": "WR Men's Sevens Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1006,
+    "seasonName": "New York 7s",
+    "name": "WR Men's Sevens Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1006,
+    "seasonName": "Hong Kong 7s",
+    "name": "WR Men's Sevens Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1036,
+    "seasonName": "Women's Cape Town 7s",
+    "name": "WR Women's Sevens Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1036,
+    "seasonName": "Women's Singapore 7s",
+    "name": "WR Women's Sevens Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1036,
+    "seasonName": "Women's Perth 7s",
+    "name": "WR Women's Sevens Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1036,
+    "seasonName": "Women's Vancouver 7s",
+    "name": "WR Women's Sevens Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1036,
+    "seasonName": "Women's New York 7s",
+    "name": "WR Women's Sevens Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1036,
+    "seasonName": "Women's Hong Kong 7s",
+    "name": "WR Women's Sevens Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1117,
+    "seasonName": "Women's Inter Services",
+    "name": "Women's Inter Services",
+    "seasons": [
+      {
+        "id": 202600,
+        "name": "2026"
+      }
+    ]
+  },
+  {
+    "id": 2105,
+    "seasonName": "Women's Nairobi 7s",
+    "name": "Women's Sevens Challenger Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2105,
+    "seasonName": "Women's Montevideo 7s",
+    "name": "Women's Sevens Challenger Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 2105,
+    "seasonName": "Women's Sao Paulo 7s",
+    "name": "Women's Sevens Challenger Series",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  },
+  {
+    "id": 1274,
+    "seasonName": "Varsity Match Women",
+    "name": "Women's Varsity Match",
+    "seasons": [
+      {
+        "id": 202501,
+        "name": "2025/26"
+      }
+    ]
+  }
+]
