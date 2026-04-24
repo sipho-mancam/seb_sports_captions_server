@@ -1,6 +1,5 @@
 package com.ignite.mse.controller;
 
-import com.ignite.mse.config.MseClientProperties;
 import com.ignite.mse.dto.BucketEntriesResponse;
 import com.ignite.mse.dto.CreatePageResponse;
 import com.ignite.mse.dto.DiscoverBucketsRequest;
@@ -9,6 +8,7 @@ import com.ignite.mse.dto.PageCreationRequest;
 import com.ignite.mse.dto.PrepareTemplateRequest;
 import com.ignite.mse.dto.PrepareTemplateResponse;
 import com.ignite.mse.dto.ShowBucketsResponse;
+import com.seb4vision.SportsCaptionsServer.service.ProfileService;
 import com.ignite.mse.service.MseDirectoryService;
 import com.ignite.mse.service.PageCreationService;
 import jakarta.validation.Valid;
@@ -27,26 +27,26 @@ public class MseController {
 
     private final MseDirectoryService mseDirectoryService;
     private final PageCreationService pageCreationService;
-    private final MseClientProperties mseClientProperties;
+    private final ProfileService profileService;
 
     public MseController(
             MseDirectoryService mseDirectoryService,
             PageCreationService pageCreationService,
-            MseClientProperties mseClientProperties
+            ProfileService profileService
     ) {
         this.mseDirectoryService = mseDirectoryService;
         this.pageCreationService = pageCreationService;
-        this.mseClientProperties = mseClientProperties;
+        this.profileService = profileService;
     }
 
     @GetMapping("/shows")
     public LoadShowsResponse loadShows() {
-        return mseDirectoryService.loadShows(mseClientProperties.getRootDirectoryUrl());
+        return mseDirectoryService.loadShows(profileService.getActiveProfile().mseUrl());
     }
 
     @PostMapping("/shows/buckets")
     public ShowBucketsResponse discoverBuckets(@Valid @RequestBody DiscoverBucketsRequest request) {
-        return mseDirectoryService.discoverShowBuckets(request.showEntry(), mseClientProperties.getRootDirectoryUrl());
+        return mseDirectoryService.discoverShowBuckets(request.showEntry(), profileService.getActiveProfile().mseUrl());
     }
 
     @GetMapping("/buckets/entries")

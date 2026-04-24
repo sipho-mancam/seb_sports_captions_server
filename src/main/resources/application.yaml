@@ -29,3 +29,7 @@ mse:
         timeout-seconds: ${MSE_CLIENT_TIMEOUT_SECONDS:20}
         root-directory-url: ${MSE_CLIENT_ROOT_DIRECTORY_URL:http://localhost:8580/directory/}
 
+sportscaption:
+    profiles:
+        storage-dir: ${SPORTSCAPTION_PROFILES_STORAGE_DIR:profiles}
+

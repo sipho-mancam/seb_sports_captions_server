@@ -8,3 +8,7 @@ mse:
     client:
         timeout-seconds: 20
         root-directory-url: http://localhost:8580/directory/
+
+sportscaption:
+    profiles:
+        storage-dir: build/test-profiles
