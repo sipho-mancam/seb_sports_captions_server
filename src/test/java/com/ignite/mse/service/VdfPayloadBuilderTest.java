@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.ignite.mse.model.FeedEntry;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.springframework.web.util.HtmlUtils;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class VdfPayloadBuilderTest {
 
@@ -24,12 +26,12 @@ class VdfPayloadBuilderTest {
 
     @Test
     void buildPayloadPreservesHyphensInFieldValues() {
-        VdfPayloadBuilder builder = new VdfPayloadBuilder(profileServiceFor(tempDir));
+    VdfPayloadBuilder builder = new VdfPayloadBuilder(profileServiceFor(tempDir));
 
         String payload = builder.buildPayload(
                 "http://localhost/model",
-                Map.of("headline", "Alpha-Beta & Gamma")
-        );
+        Map.of("headline", "Alpha-Beta & Gamma")
+    );
 
         assertTrue(payload.contains("<field name=\"headline\"><value>ALPHA-BETA"));
         assertTrue(payload.contains("GAMMA</value></field>"));
@@ -46,10 +48,31 @@ class VdfPayloadBuilderTest {
 
         String payload = builder.buildPayload(
                 "http://localhost/model",
-                Map.of("logo", "#img:Sharks:keyed")
+            Map.of("logo", "#img:Sharks:keyed")
         );
 
         assertTrue(payload.contains("<field name=\"logo\"><value>" + teamLogo.toAbsolutePath().normalize() + "</value></field>"));
+    }
+
+    @Test
+    void buildPayloadResolvesTeamLogoWhenMultipleSharksCandidatesExist() throws IOException {
+        Path imageAssetsRoot = tempDir.resolve("image_assets");
+        Path teamsRoot = Files.createDirectories(imageAssetsRoot.resolve("teams"));
+        Path preferredLogo = teamsRoot.resolve("LOGO_Sale Sharks_POS.png");
+        Path alternateLogo = teamsRoot.resolve("LOGO_Sale Sharks_WHT.png");
+        Files.writeString(preferredLogo, "logo");
+        Files.writeString(alternateLogo, "logo");
+
+        VdfPayloadBuilder builder = new VdfPayloadBuilder(profileServiceFor(imageAssetsRoot));
+
+        String payload = builder.buildPayload(
+                "http://localhost/model",
+            Map.of("logo", "#img:Sharks")
+        );
+
+        assertTrue(payload.contains("<field name=\"logo\"><value>"
+                + HtmlUtils.htmlEscape(preferredLogo.toAbsolutePath().normalize().toString())
+                + "</value></field>"));
     }
 
     @Test
@@ -63,10 +86,29 @@ class VdfPayloadBuilderTest {
 
         String payload = builder.buildPayload(
                 "http://localhost/model",
-                Map.of("logo", "#img:ASM Clermont Auvergne")
+            Map.of("logo", "#img:ASM Clermont Auvergne")
         );
 
         assertTrue(payload.contains("<field name=\"logo\"><value>" + teamLogo.toAbsolutePath().normalize() + "</value></field>"));
+    }
+
+    @Test
+    void buildPayloadResolvesTeamLogoWhenSearchValueDropsAccents() throws IOException {
+        Path imageAssetsRoot = tempDir.resolve("image_assets");
+        Path teamLogo = Files.createDirectories(imageAssetsRoot.resolve("teams"))
+                .resolve("LOGO_Union Bordeaux Bègles.png");
+        Files.writeString(teamLogo, "logo");
+
+        VdfPayloadBuilder builder = new VdfPayloadBuilder(profileServiceFor(imageAssetsRoot));
+
+        String payload = builder.buildPayload(
+                "http://localhost/model",
+            Map.of("logo", "#img:Bordeaux-Begles")
+        );
+
+        assertTrue(payload.contains("<field name=\"logo\"><value>"
+            + HtmlUtils.htmlEscape(teamLogo.toAbsolutePath().normalize().toString())
+            + "</value></field>"));
     }
 
     @Test
@@ -80,7 +122,7 @@ class VdfPayloadBuilderTest {
 
         String payload = builder.buildPayload(
                 "http://localhost/model",
-                Map.of("photo", "#img:Blue Bulls:keyed:John Smith:large")
+            Map.of("photo", "#img:Blue Bulls:keyed:John Smith:large")
         );
 
         assertTrue(payload.contains("<field name=\"photo\"><value>" + playerPhoto.toAbsolutePath().normalize() + "</value></field>"));
@@ -97,7 +139,7 @@ class VdfPayloadBuilderTest {
 
         String payload = builder.buildPayload(
                 "http://localhost/model",
-                Map.of("photo", "#img:Blue Bulls:keyed:John Smith:large")
+            Map.of("photo", "#img:Blue Bulls:keyed:John Smith:large")
         );
 
         assertTrue(payload.contains("<field name=\"photo\"><value>" + playerPhoto.toAbsolutePath().normalize() + "</value></field>"));
@@ -114,10 +156,31 @@ class VdfPayloadBuilderTest {
 
         String payload = builder.buildPayload(
                 "http://localhost/model",
-                Map.of("photo", "#img:Bordeaux Begles:keyed:Maxime Lucu:large")
+            Map.of("photo", "#img:Bordeaux Begles:keyed:Maxime Lucu:large")
         );
 
         assertTrue(payload.contains("<field name=\"photo\"><value>" + playerPhoto.toAbsolutePath().normalize() + "</value></field>"));
+    }
+
+    @Test
+    void imageExistsReturnsTrueWhenTokenResolves() throws IOException {
+        Path imageAssetsRoot = tempDir.resolve("image_assets");
+        Path teamLogo = Files.createDirectories(imageAssetsRoot.resolve("teams"))
+                .resolve("LOGO_Sale Sharks_POS.png");
+        Files.writeString(teamLogo, "logo");
+
+        VdfPayloadBuilder builder = new VdfPayloadBuilder(profileServiceFor(imageAssetsRoot));
+
+        assertTrue(builder.imageExists("#img:Sharks"));
+    }
+
+    @Test
+    void imageExistsReturnsFalseWhenTokenDoesNotResolve() {
+        Path imageAssetsRoot = tempDir.resolve("image_assets");
+        VdfPayloadBuilder builder = new VdfPayloadBuilder(profileServiceFor(imageAssetsRoot));
+
+        assertFalse(builder.imageExists("#img:Missing Team"));
+        assertFalse(builder.imageExists("Sharks"));
     }
 
     private ProfileService profileServiceFor(Path imageAssetsRoot) {
@@ -158,4 +221,5 @@ class VdfPayloadBuilderTest {
             }
         };
     }
+
 }

@@ -2,6 +2,7 @@ package com.ignite.mse.service;
 
 import com.ignite.mse.dto.CreatePageResponse;
 import com.ignite.mse.dto.FieldDefinition;
+import com.ignite.mse.dto.ImageValidationResponse;
 import com.ignite.mse.dto.PrepareTemplateResponse;
 import com.ignite.mse.exception.ApiException;
 import com.ignite.mse.model.FeedEntry;
@@ -14,6 +15,7 @@ import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.w3c.dom.Document;
@@ -92,15 +94,37 @@ public class PageCreationService {
         }
 
         String slug = buildSlug(templateName);
-        String payloadXml = payloadBuilder.buildPayload(modelUri, fieldValues);
+        VdfPayloadBuilder.PayloadBuildResult payloadBuildResult = payloadBuilder.buildPayloadResult(modelUri, fieldValues);
+        String payloadXml = payloadBuildResult.payloadXml();
         AtomFeedClient.HttpExchangeResponse response = elementClient.postElement(elementCollectionUri, payloadXml, slug);
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            HttpStatus responseStatus = HttpStatus.resolve(response.statusCode());
+            throw new ApiException(
+                responseStatus == null ? HttpStatus.BAD_GATEWAY : responseStatus,
+                buildPageCreationFailureMessage(response)
+            );
+        }
         dumpPayloadIfCreated(templateName, payloadXml, response.statusCode());
         return new CreatePageResponse(
                 response.statusCode(),
                 response.location(),
                 response.body(),
                 payloadXml,
-                slug);
+                slug,
+                payloadBuildResult.missingImages());
+    }
+
+    public ImageValidationResponse validateImage(String imageValue) {
+        return new ImageValidationResponse(payloadBuilder.imageExists(imageValue));
+    }
+
+    private String buildPageCreationFailureMessage(AtomFeedClient.HttpExchangeResponse response) {
+        String responseBody = response.body() == null ? "" : response.body().trim();
+        if (responseBody.isBlank()) {
+            return "Page creation failed with status " + response.statusCode() + ".";
+        }
+
+        return "Page creation failed with status " + response.statusCode() + ": " + responseBody;
     }
 
     private String extractModelUri(String vdfXml, String vdfUrl) {
@@ -161,7 +185,8 @@ public class PageCreationService {
         }
 
         String baseName = templateName == null || templateName.isBlank() ? "Untitled" : templateName.trim();
-        String safeFileName = baseName.replaceAll("[\\\\/:*?\"<>|]", "_") + ".xml";
+        String randomSuffix = UUID.randomUUID().toString().substring(0, 8);
+        String safeFileName = baseName.replaceAll("[\\\\/:*?\"<>|]", "_") + "-" + randomSuffix + ".xml";
         Path outputPath = Path.of(safeFileName);
         try {
             Files.writeString(

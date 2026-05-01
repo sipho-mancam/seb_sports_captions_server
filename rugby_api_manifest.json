@@ -34,11 +34,11 @@
             "endpoint": "matchstats/{matchId}?stat_detail=core"
         },
         "all":{
-            "endpoint": "matchstats/{matchId}"
+            "endpoint": "matchstats/{matchId}?stat_detail=all"
         }
     },
     "Player Stats":{
-        "endpoint": "matchstats/{matchId}"
+        "endpoint": "matchstats/{matchId}?stat_detail=all"
     },
     "Team Sheets":{
         "endpoint": "event/{matchId}/lineups"

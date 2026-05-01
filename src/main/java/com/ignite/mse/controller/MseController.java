@@ -3,6 +3,8 @@ package com.ignite.mse.controller;
 import com.ignite.mse.dto.BucketEntriesResponse;
 import com.ignite.mse.dto.CreatePageResponse;
 import com.ignite.mse.dto.DiscoverBucketsRequest;
+import com.ignite.mse.dto.ImageValidationRequest;
+import com.ignite.mse.dto.ImageValidationResponse;
 import com.ignite.mse.dto.LoadShowsResponse;
 import com.ignite.mse.dto.PageCreationRequest;
 import com.ignite.mse.dto.PrepareTemplateRequest;
@@ -68,5 +70,10 @@ public class MseController {
                 request.modelUri(),
                 request.fieldValues(),
                 request.templateName());
+    }
+
+    @PostMapping("/images/validate")
+    public ImageValidationResponse validateImage(@Valid @RequestBody ImageValidationRequest request) {
+        return pageCreationService.validateImage(request.imageValue());
     }
 }
