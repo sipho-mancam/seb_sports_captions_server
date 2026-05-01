@@ -5,7 +5,12 @@ import com.ignite.mse.dto.FieldDefinition;
 import com.ignite.mse.dto.PrepareTemplateResponse;
 import com.ignite.mse.exception.ApiException;
 import com.ignite.mse.model.FeedEntry;
+import java.io.IOException;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -38,7 +43,7 @@ public class PageCreationService {
         this.elementClient = elementClient;
     }
 
-    public PrepareTemplateResponse prepareTemplateForPageCreation(FeedEntry templateEntry) {
+    public PrepareTemplateResponse prepareTemplateForPageCreation(String elementCollectionUri, FeedEntry templateEntry) {
         String directVdf = feedClient.firstLink(templateEntry.links(), null, null, "vdf");
         if (directVdf == null) {
             directVdf = feedClient.firstLink(templateEntry.links(), null, "vdf", null);
@@ -72,7 +77,7 @@ public class PageCreationService {
             throw new ApiException(HttpStatus.BAD_GATEWAY, "Could not determine model URI from the returned VDF.");
         }
 
-        return new PrepareTemplateResponse(templateXml, vdfUrl, vdfXml, fields, modelUri);
+        return new PrepareTemplateResponse(templateXml, vdfUrl, vdfXml, fields, elementCollectionUri, modelUri);
     }
 
     public CreatePageResponse createPage(String elementCollectionUri, String modelUri, Map<String, String> fieldValues, String templateName) {
@@ -89,6 +94,7 @@ public class PageCreationService {
         String slug = buildSlug(templateName);
         String payloadXml = payloadBuilder.buildPayload(modelUri, fieldValues);
         AtomFeedClient.HttpExchangeResponse response = elementClient.postElement(elementCollectionUri, payloadXml, slug);
+        dumpPayloadIfCreated(templateName, payloadXml, response.statusCode());
         return new CreatePageResponse(
                 response.statusCode(),
                 response.location(),
@@ -147,6 +153,26 @@ public class PageCreationService {
     private String buildSlug(String templateName) {
         String base = templateName == null || templateName.isBlank() ? "Untitled" : templateName.trim();
         return "5" + base;
+    }
+
+    private void dumpPayloadIfCreated(String templateName, String payloadXml, int statusCode) {
+        if (statusCode != HttpStatus.CREATED.value()) {
+            return;
+        }
+
+        String baseName = templateName == null || templateName.isBlank() ? "Untitled" : templateName.trim();
+        String safeFileName = baseName.replaceAll("[\\\\/:*?\"<>|]", "_") + ".xml";
+        Path outputPath = Path.of(safeFileName);
+        try {
+            Files.writeString(
+                    outputPath,
+                    payloadXml,
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.TRUNCATE_EXISTING);
+        } catch (IOException exception) {
+            throw new IllegalStateException("Unable to dump page creation payload to '" + outputPath + "'", exception);
+        }
     }
 
     private String fetchVdf(String vdfUrl) {

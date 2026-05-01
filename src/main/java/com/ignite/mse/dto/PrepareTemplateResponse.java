@@ -7,5 +7,6 @@ public record PrepareTemplateResponse(
         String vdfUrl,
         String vdfXml,
         List<FieldDefinition> fields,
+        String elementCollectionUri,
         String modelUri) {
 }

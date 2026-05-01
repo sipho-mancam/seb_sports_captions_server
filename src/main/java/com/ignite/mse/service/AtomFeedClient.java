@@ -118,7 +118,7 @@ public class AtomFeedClient {
                 }
             }
 
-            entries.add(new FeedEntry(title, summary, id, List.copyOf(categories), List.copyOf(links), XmlSupport.toString(element)));
+            entries.add(new FeedEntry(title, summary, id, List.copyOf(categories), List.copyOf(links), XmlSupport.toString(element), null));
         }
 
         return new FeedData(baseUrl, List.copyOf(entries), xmlText);

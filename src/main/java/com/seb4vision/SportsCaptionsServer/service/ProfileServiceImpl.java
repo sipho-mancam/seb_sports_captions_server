@@ -1,8 +1,11 @@
 package com.seb4vision.SportsCaptionsServer.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ignite.mse.model.FeedEntry;
 import com.seb4vision.SportsCaptionsServer.dto.CreateProfileRequest;
 import com.seb4vision.SportsCaptionsServer.model.Profile;
+import com.seb4vision.SportsCaptionsServer.model.ProfilePage;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -14,9 +17,11 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.Comparator;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Stream;
@@ -54,22 +59,49 @@ public class ProfileServiceImpl implements ProfileService {
 
     @Override
     public Profile createProfile(CreateProfileRequest request) {
+        validateCreateProfilePaths(request);
+
         Profile profile = new Profile(
                 request.name().trim(),
                 request.graphicManifestPath().trim(),
-                request.mseUrl().trim()
+                request.mseUrl().trim(),
+                null,
+                List.of(),
+                request.statsPageDefaultsPath().trim(),
+                request.imageAssetsPath().trim()
         );
 
         Path profilePath = getProfilePath(profile.name());
-        if (Files.exists(profilePath)) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Profile '" + profile.name() + "' already exists"
-            );
-        }
-
         writeProfile(profilePath, profile);
         return profile;
+    }
+
+    private void validateCreateProfilePaths(CreateProfileRequest request) {
+        List<String> invalidPaths = new ArrayList<>();
+
+        collectMissingPath("graphic_manifest_path", request.graphicManifestPath(), invalidPaths);
+        collectMissingPath("stats_page_defaults_path", request.statsPageDefaultsPath(), invalidPaths);
+        collectMissingPath("image_assets_path", request.imageAssetsPath(), invalidPaths);
+
+        if (!invalidPaths.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "The following paths do not exist: " + String.join(", ", invalidPaths)
+            );
+        }
+    }
+
+    private void collectMissingPath(String fieldName, String rawPath, List<String> invalidPaths) {
+        String trimmedPath = rawPath.trim();
+
+        try {
+            Path resolvedPath = Path.of(trimmedPath).normalize();
+            if (!Files.exists(resolvedPath)) {
+                invalidPaths.add(fieldName + "='" + trimmedPath + "'");
+            }
+        } catch (InvalidPathException exception) {
+            invalidPaths.add(fieldName + "='" + trimmedPath + "'");
+        }
     }
 
     @Override
@@ -114,6 +146,73 @@ public class ProfileServiceImpl implements ProfileService {
         }
     }
 
+    @Override
+    public JsonNode getActiveProfileStatsPageDefaults() {
+        Profile activeProfile = getActiveProfile();
+        String statsDefaultsLocation = activeProfile.statsPageDefaultsPath();
+        if (statsDefaultsLocation == null || statsDefaultsLocation.isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Stats page defaults path is not configured for active profile '" + activeProfile.name() + "'"
+            );
+        }
+
+        Path statsDefaultsPath = Path.of(statsDefaultsLocation).normalize();
+
+        if (!Files.exists(statsDefaultsPath)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Stats page defaults path does not exist for active profile '" + activeProfile.name() + "'"
+            );
+        }
+
+        try {
+            return objectMapper.readTree(statsDefaultsPath.toFile());
+        } catch (IOException exception) {
+            throw new IllegalStateException(
+                    "Unable to read stats page defaults from " + statsDefaultsPath,
+                    exception
+            );
+        }
+    }
+
+    @Override
+    public Profile updateActiveProfileSelectedShow(FeedEntry showEntry) {
+        Profile activeProfile = getActiveProfile();
+        Profile updatedProfile = new Profile(
+                activeProfile.name(),
+                activeProfile.graphicManifestPath(),
+                activeProfile.mseUrl(),
+                showEntry,
+            normalizePages(activeProfile.pages()),
+            activeProfile.statsPageDefaultsPath(),
+            activeProfile.imageAssetsPath()
+        );
+
+        writeProfile(getProfilePath(activeProfile.name()), updatedProfile);
+        return updatedProfile;
+    }
+
+    @Override
+    public Profile addPageToActiveProfile(ProfilePage page) {
+        Profile activeProfile = getActiveProfile();
+        List<ProfilePage> updatedPages = new ArrayList<>(normalizePages(activeProfile.pages()));
+        updatedPages.add(page);
+
+        Profile updatedProfile = new Profile(
+                activeProfile.name(),
+                activeProfile.graphicManifestPath(),
+                activeProfile.mseUrl(),
+                activeProfile.selectedShow(),
+            List.copyOf(updatedPages),
+            activeProfile.statsPageDefaultsPath(),
+            activeProfile.imageAssetsPath()
+        );
+
+        writeProfile(getProfilePath(activeProfile.name()), updatedProfile);
+        return updatedProfile;
+    }
+
     private void ensureStored(Profile profile) {
         Path profilePath = getProfilePath(profile.name());
         if (!Files.exists(profilePath)) {
@@ -133,7 +232,7 @@ public class ProfileServiceImpl implements ProfileService {
 
     private Profile loadDefaultProfile() {
         try (InputStream inputStream = defaultProfileResource.getInputStream()) {
-            return objectMapper.readValue(inputStream, Profile.class);
+            return normalizeProfile(objectMapper.readValue(inputStream, Profile.class));
         } catch (IOException exception) {
             throw new IllegalStateException("Unable to load default profile", exception);
         }
@@ -153,10 +252,26 @@ public class ProfileServiceImpl implements ProfileService {
 
     private Profile readProfile(Path profilePath) {
         try {
-            return objectMapper.readValue(profilePath.toFile(), Profile.class);
+            return normalizeProfile(objectMapper.readValue(profilePath.toFile(), Profile.class));
         } catch (IOException exception) {
             throw new IllegalStateException("Unable to read profile from " + profilePath, exception);
         }
+    }
+
+    private Profile normalizeProfile(Profile profile) {
+        return new Profile(
+                profile.name(),
+                profile.graphicManifestPath(),
+                profile.mseUrl(),
+                profile.selectedShow(),
+                normalizePages(profile.pages()),
+                profile.statsPageDefaultsPath(),
+                profile.imageAssetsPath()
+        );
+    }
+
+    private List<ProfilePage> normalizePages(List<ProfilePage> pages) {
+        return pages == null ? List.of() : List.copyOf(pages);
     }
 
     private void writeProfile(Path profilePath, Profile profile) {

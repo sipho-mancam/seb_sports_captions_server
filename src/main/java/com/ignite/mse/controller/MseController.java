@@ -56,7 +56,9 @@ public class MseController {
 
     @PostMapping("/templates/prepare")
     public PrepareTemplateResponse prepareTemplate(@Valid @RequestBody PrepareTemplateRequest request) {
-        return pageCreationService.prepareTemplateForPageCreation(request.templateEntry());
+        return pageCreationService.prepareTemplateForPageCreation(
+                request.templateEntry().elementCollectionUri(),
+                request.templateEntry());
     }
 
     @PostMapping("/pages")

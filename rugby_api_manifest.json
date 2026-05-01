@@ -19,10 +19,10 @@
             "roundStandings"
        ],
        "standings":{
-            "endpoint": "standing/search"
+            "endpoint": "standing/search?compId={compId}&seasonId={seasonId}"
        },
         "roundStandings":{
-            "endpoint": "roundstanding/search"
+            "endpoint": "roundstanding/search?compId={compId}&seasonId={seasonId}&round={round}"
         } 
     },
     "Match Stats":{
@@ -44,13 +44,13 @@
         "endpoint": "event/{matchId}/lineups"
     },
     "Player Top 10 Scores":{
-        "endpoint": "playertop10stats"
+        "endpoint": "playertop10stats?compId={compId}&seasonId={seasonId}&stat={stat}"
     },
     "Head to Head":{
         "endpoint": "headtohead/{matchId}"
     },
     "Team Top Stats":{
-        "endpoint": "teamtopstats"
+        "endpoint": "teamtopstats?compId={compId}&seasonId={seasonId}&stat={stat}"
     },
     "Fixtures":{
         "endpoint": "match/search"
@@ -64,10 +64,10 @@
             "team"
         ],
         "player":{
-            "endpoint": "seasonstats?playerId={playerId}"
+            "endpoint": "seasonstats/search?compId={compId}&seasonId={seasonId}&playerId={playerId}&coverage={coverage}"
         },
         "team":{
-            "endpoint": "seasonstats"
+            "endpoint": "seasonstats/search?compId={compId}&seasonId={seasonId}&coverage={coverage}"
         }
     }
 }

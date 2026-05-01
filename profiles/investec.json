@@ -1,0 +1,9 @@
+{
+  "name" : "investec",
+  "graphic_manifest_path" : "C:\\Users\\SiphoMancam\\OneDrive - Seb4vsion PTY Ltd (Ignite Customer)\\Desktop\\investec_blob\\graphic_manifest",
+  "mse_url" : "http://localhost:8580/directory/",
+  "selected_show" : null,
+  "pages" : [ ],
+  "stats_page_defaults_path" : "C:\\Users\\SiphoMancam\\OneDrive - Seb4vsion PTY Ltd (Ignite Customer)\\Desktop\\investec_blob\\match_stats_default.json",
+  "image_assets_path" : "C:\\Users\\SiphoMancam\\OneDrive - Seb4vsion PTY Ltd (Ignite Customer)\\Desktop\\investec_blob\\image_assets"
+}

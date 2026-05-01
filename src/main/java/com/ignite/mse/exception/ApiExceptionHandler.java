@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -32,6 +33,22 @@ public class ApiExceptionHandler {
                         "timestamp", Instant.now().toString(),
                         "status", HttpStatus.BAD_REQUEST.value(),
                         "error", HttpStatus.BAD_REQUEST.getReasonPhrase(),
+                        "message", message));
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, Object>> handleResponseStatus(ResponseStatusException exception) {
+        int status = exception.getStatusCode().value();
+        HttpStatus httpStatus = HttpStatus.resolve(status);
+        String message = exception.getReason() == null || exception.getReason().isBlank()
+                ? "Request failed"
+                : exception.getReason();
+
+        return ResponseEntity.status(exception.getStatusCode())
+                .body(Map.of(
+                        "timestamp", Instant.now().toString(),
+                        "status", status,
+                        "error", httpStatus == null ? "Error" : httpStatus.getReasonPhrase(),
                         "message", message));
     }
 }

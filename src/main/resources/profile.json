@@ -1,5 +1,9 @@
 {
     "name": "default",
     "graphic_manifest_path": "C:/Users/SiphoMancam/Documents/Programming/SportsCaptionsServer/graphic_manifest",
-    "mse_url": "http://localhost:8580/directory/"
+    "mse_url": "http://localhost:8580/directory/",
+    "selected_show": null,
+    "pages": [],
+    "stats_page_defaults_path": null,
+    "image_assets_path": null
 }

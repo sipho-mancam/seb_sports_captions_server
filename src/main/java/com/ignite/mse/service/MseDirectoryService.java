@@ -6,9 +6,11 @@ import com.ignite.mse.dto.ShowBucketsResponse;
 import com.ignite.mse.exception.ApiException;
 import com.ignite.mse.model.FeedData;
 import com.ignite.mse.model.FeedEntry;
+import com.seb4vision.SportsCaptionsServer.service.GraphicManifestService;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.springframework.http.HttpStatus;
@@ -21,10 +23,15 @@ public class MseDirectoryService {
 
     private final AtomFeedClient feedClient;
     private final VdfInspector vdfInspector;
+    private final GraphicManifestService graphicManifestService;
 
-    public MseDirectoryService(AtomFeedClient feedClient, VdfInspector vdfInspector) {
+    public MseDirectoryService(
+            AtomFeedClient feedClient,
+            VdfInspector vdfInspector,
+            GraphicManifestService graphicManifestService) {
         this.feedClient = feedClient;
         this.vdfInspector = vdfInspector;
+        this.graphicManifestService = graphicManifestService;
     }
 
     public LoadShowsResponse loadShows(String rootDirectoryUrl) {
@@ -140,7 +147,11 @@ public class MseDirectoryService {
             return new BucketEntriesResponse(List.of(), "");
         }
         FeedData feed = feedClient.fetchFeed(bucketUrl);
-        return new BucketEntriesResponse(feed.entries(), feed.xml());
+        List<FeedEntry> entries = feed.entries();
+        if (isTemplateBucket(bucketUrl)) {
+            entries = filterEntriesByAvailableManifest(entries);
+        }
+        return new BucketEntriesResponse(entries, feed.xml());
     }
 
     public Map<String, Object> fetchTemplateVdf(FeedEntry templateEntry) {
@@ -220,6 +231,29 @@ public class MseDirectoryService {
                 buckets.put("playlists", candidate);
             }
         }
+    }
+
+    private boolean isTemplateBucket(String bucketUrl) {
+        return bucketUrl.toLowerCase().contains("/template_collection/");
+    }
+
+    private List<FeedEntry> filterEntriesByAvailableManifest(List<FeedEntry> entries) {
+        Set<String> availableManifestIds = graphicManifestService.getAvailableManifestIds().stream()
+                .map(String::trim)
+                .filter(id -> !id.isBlank())
+                .collect(java.util.stream.Collectors.toSet());
+
+        if (availableManifestIds.isEmpty()) {
+            return List.of();
+        }
+
+        return entries.stream()
+                .filter(entry -> availableManifestIds.contains(normalizeManifestKey(entry.title())))
+                .toList();
+    }
+
+    private String normalizeManifestKey(String value) {
+        return value == null ? "" : value.trim();
     }
 
     private boolean isResolvableFeed(String candidate) {

@@ -8,5 +8,6 @@ public record FeedEntry(
         String id,
         List<String> categories,
         List<FeedLink> links,
-        String xml) {
+        String xml,
+        String elementCollectionUri) {
 }
