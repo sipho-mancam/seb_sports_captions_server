@@ -38,6 +38,31 @@ class VdfPayloadBuilderTest {
     }
 
     @Test
+    void buildPayloadPreservesPercentSignsInFieldValues() {
+        VdfPayloadBuilder builder = new VdfPayloadBuilder(profileServiceFor(tempDir));
+
+        String payload = builder.buildPayload(
+                "http://localhost/model",
+                Map.of("headline", "Win rate 50% & climbing")
+        );
+
+        assertTrue(payload.contains("<field name=\"headline\"><value>WIN RATE 50%"));
+        assertTrue(payload.contains("CLIMBING</value></field>"));
+    }
+
+    @Test
+    void buildPayloadPreservesLeadingPercentSignsInFieldValues() {
+        VdfPayloadBuilder builder = new VdfPayloadBuilder(profileServiceFor(tempDir));
+
+        String payload = builder.buildPayload(
+                "http://localhost/model",
+                Map.of("headline", "% Possession")
+        );
+
+        assertTrue(payload.contains("<field name=\"headline\"><value>% POSSESSION</value></field>"));
+    }
+
+    @Test
     void buildPayloadResolvesTeamLogoTokenToAbsolutePath() throws IOException {
         Path imageAssetsRoot = tempDir.resolve("image_assets");
         Path teamLogo = Files.createDirectories(imageAssetsRoot.resolve("teams").resolve("keyed"))

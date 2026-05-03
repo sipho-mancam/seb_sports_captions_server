@@ -1,0 +1,213 @@
+<payload xmlns="http://www.vizrt.com/types"
+    model="http://localhost:8580/models/vdf/storage/shows/%7B3242C5CA-9E3C-49C0-A17F-DF1DF53F0B71%7D/mastertemplates/5001">
+    <field name="1011">
+        <value>POOL 1</value>
+    </field>
+    <field name="1021">
+        <value>STANDING</value>
+    </field>
+    <field name="1101">
+        <value>P</value>
+    </field>
+    <field name="1102">
+        <value>W</value>
+    </field>
+    <field name="1103">
+        <value>L</value>
+    </field>
+    <field name="1104">
+        <value>D</value>
+    </field>
+    <field name="1105">
+        <value> -</value>
+    </field>
+    <field name="1106">
+        <value>PTS</value>
+    </field>
+    <field name="2100">
+        <value>1</value>
+    </field>
+    <field name="2101">
+        <value>1</value>
+    </field>
+    <field name="2102">
+        <value>C:\Users\SiphoMancam\OneDrive - Seb4vsion PTY Ltd (Ignite
+            Customer)\Desktop\investec_blob\image_assets\teams\LOGO_Glasgow Warriors.png</value>
+    </field>
+    <field name="2103">
+        <value>GLASGOW</value>
+    </field>
+    <field name="2111">
+        <value>4</value>
+    </field>
+    <field name="2112">
+        <value>4</value>
+    </field>
+    <field name="2113">
+        <value>0</value>
+    </field>
+    <field name="2114">
+        <value>0</value>
+    </field>
+    <field name="2115">
+        <value>49</value>
+    </field>
+    <field name="2116">
+        <value>20</value>
+    </field>
+    <field name="2200">
+        <value>1</value>
+    </field>
+    <field name="2201">
+        <value>2</value>
+    </field>
+    <field name="2202">
+        <value>C:\Users\SiphoMancam\OneDrive - Seb4vsion PTY Ltd (Ignite
+            Customer)\Desktop\investec_blob\image_assets\teams\LOGO_Stade Toulousain_NEG.png</value>
+    </field>
+    <field name="2203">
+        <value>STADE TOULOUSAIN</value>
+    </field>
+    <field name="2211">
+        <value>4</value>
+    </field>
+    <field name="2212">
+        <value>2</value>
+    </field>
+    <field name="2213">
+        <value>2</value>
+    </field>
+    <field name="2214">
+        <value>0</value>
+    </field>
+    <field name="2215">
+        <value>94</value>
+    </field>
+    <field name="2216">
+        <value>12</value>
+    </field>
+    <field name="2300">
+        <value>1</value>
+    </field>
+    <field name="2301">
+        <value>3</value>
+    </field>
+    <field name="2302">
+        <value>C:\Users\SiphoMancam\OneDrive - Seb4vsion PTY Ltd (Ignite
+            Customer)\Desktop\investec_blob\image_assets\teams\LOGO_Sale Sharks_POS.png</value>
+    </field>
+    <field name="2303">
+        <value>SHARKS</value>
+    </field>
+    <field name="2311">
+        <value>4</value>
+    </field>
+    <field name="2312">
+        <value>2</value>
+    </field>
+    <field name="2313">
+        <value>2</value>
+    </field>
+    <field name="2314">
+        <value>0</value>
+    </field>
+    <field name="2315">
+        <value>-38</value>
+    </field>
+    <field name="2316">
+        <value>11</value>
+    </field>
+    <field name="2400">
+        <value>1</value>
+    </field>
+    <field name="2401">
+        <value>4</value>
+    </field>
+    <field name="2402">
+        <value>C:\Users\SiphoMancam\OneDrive - Seb4vsion PTY Ltd (Ignite
+            Customer)\Desktop\investec_blob\image_assets\teams\LOGO_Saracens_POS.png</value>
+    </field>
+    <field name="2403">
+        <value>SARACENS</value>
+    </field>
+    <field name="2411">
+        <value>4</value>
+    </field>
+    <field name="2412">
+        <value>2</value>
+    </field>
+    <field name="2413">
+        <value>2</value>
+    </field>
+    <field name="2414">
+        <value>0</value>
+    </field>
+    <field name="2415">
+        <value>13</value>
+    </field>
+    <field name="2416">
+        <value>10</value>
+    </field>
+    <field name="2500">
+        <value>1</value>
+    </field>
+    <field name="2501">
+        <value>5</value>
+    </field>
+    <field name="2502">
+        <value>C:\Users\SiphoMancam\OneDrive - Seb4vsion PTY Ltd (Ignite
+            Customer)\Desktop\investec_blob\image_assets\teams\LOGO_Sale Sharks_POS.png</value>
+    </field>
+    <field name="2503">
+        <value>SHARKS</value>
+    </field>
+    <field name="2511">
+        <value>4</value>
+    </field>
+    <field name="2512">
+        <value>2</value>
+    </field>
+    <field name="2513">
+        <value>2</value>
+    </field>
+    <field name="2514">
+        <value>0</value>
+    </field>
+    <field name="2515">
+        <value>-10</value>
+    </field>
+    <field name="2516">
+        <value>10</value>
+    </field>
+    <field name="2600">
+        <value>1</value>
+    </field>
+    <field name="2601">
+        <value>6</value>
+    </field>
+    <field name="2602">
+        <value>C:\Users\SiphoMancam\OneDrive - Seb4vsion PTY Ltd (Ignite
+            Customer)\Desktop\investec_blob\image_assets\teams\LOGO_ASM Clermont Auvergne.png</value>
+    </field>
+    <field name="2603">
+        <value>CLERMONT AUVERGNE</value>
+    </field>
+    <field name="2611">
+        <value>4</value>
+    </field>
+    <field name="2612">
+        <value>0</value>
+    </field>
+    <field name="2613">
+        <value>4</value>
+    </field>
+    <field name="2614">
+        <value>0</value>
+    </field>
+    <field name="2615">
+        <value>-108</value>
+    </field>
+    <field name="2616">
+        <value>0</value>
+    </field>
+</payload>

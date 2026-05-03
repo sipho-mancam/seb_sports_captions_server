@@ -82,7 +82,7 @@ public class RugbyVizServiceImpl implements RugbyVizService {
         RestClient.RequestHeadersSpec<?> request = restClient.get().uri(uriBuilder -> uriBuilder
                 .path(matchSearchPath)
                 .queryParam("from", searchDate)
-                .queryParam("to", currentDate)
+                .queryParam("to", searchDate)
                 .build());
 
         request = applyAuthentication(request);

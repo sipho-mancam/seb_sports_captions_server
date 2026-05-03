@@ -4,6 +4,12 @@ plugins {
 	id 'io.spring.dependency-management' version '1.1.7'
 }
 
+def frontendProjectDir = file('../SportsCaptions')
+def frontendPackDir = new File(frontendProjectDir, 'release/win-unpacked')
+def isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
+def installerPayloadDir = layout.buildDirectory.dir('installer/payload')
+def installerOutputDir = layout.buildDirectory.dir('installers')
+
 group = 'com.seb4vision'
 version = '0.0.1-SNAPSHOT'
 
@@ -33,6 +39,127 @@ tasks.named('test') {
 	useJUnitPlatform()
 }
 
+tasks.named('bootJar') {
+	archiveFileName = "${rootProject.name}-${project.version}.jar"
+}
+
 tasks.named('processResources') {
 	from('rugby_api_manifest.json')
+}
+
+tasks.register('packageFrontend', Exec) {
+	onlyIf { frontendProjectDir.exists() }
+	workingDir frontendProjectDir
+	commandLine 'cmd', '/c', 'npm run desktop:pack'
+}
+
+tasks.register('stageDistribution', Sync) {
+	dependsOn tasks.named('bootJar')
+	dependsOn tasks.named('packageFrontend')
+	into layout.buildDirectory.dir("distribution/${rootProject.name}-${project.version}")
+
+	from(tasks.named('bootJar')) {
+		into 'app'
+	}
+
+	from('distribution')
+
+	from('src/main/resources/application.yaml') {
+		into 'config'
+	}
+
+	from('profiles') {
+		into 'profiles'
+	}
+
+	from('rugby_api_manifest.json') {
+		into 'config'
+	}
+
+	from(frontendPackDir) {
+		into 'gui'
+	}
+}
+
+tasks.register('distZip', Zip) {
+	dependsOn tasks.named('stageDistribution')
+	archiveBaseName = rootProject.name
+	archiveVersion = project.version
+	archiveClassifier = 'dist'
+	destinationDirectory = layout.buildDirectory.dir('distributions').get().asFile
+	from(layout.buildDirectory.dir("distribution/${rootProject.name}-${project.version}"))
+}
+
+tasks.register('stageWindowsInstaller', Sync) {
+	onlyIf { isWindows }
+	dependsOn tasks.named('distZip')
+	into installerPayloadDir
+
+	from(tasks.named('distZip')) {
+		rename { 'SportsCaptionsServer.zip' }
+	}
+
+	from('distribution/installer')
+}
+
+tasks.register('generateWindowsInstallerSed') {
+	onlyIf { isWindows }
+	dependsOn tasks.named('stageWindowsInstaller')
+
+	doLast {
+		def payloadDir = installerPayloadDir.get().asFile
+		def outputDir = installerOutputDir.get().asFile
+		outputDir.mkdirs()
+
+		def sedFile = layout.buildDirectory.file('installer/installer.sed').get().asFile
+		def targetName = new File(outputDir, "${rootProject.name}-${project.version}-setup.exe").absolutePath
+		def installCmd = 'cmd /c install.cmd'
+		sedFile.text = """[Version]
+Class=IEXPRESS
+SEDVersion=3
+
+[Options]
+PackagePurpose=InstallApp
+ShowInstallProgramWindow=1
+HideExtractAnimation=0
+UseLongFileName=1
+InsideCompressed=0
+CAB_FixedSize=0
+CAB_ResvCodeSigning=0
+RebootMode=N
+InstallPrompt=
+DisplayLicense=
+FinishMessage=Sports Captions Server has been installed.
+TargetName=${targetName}
+FriendlyName=Sports Captions Server Installer
+AppLaunched=${installCmd}
+PostInstallCmd=<None>
+AdminQuietInstCmd=${installCmd}
+UserQuietInstCmd=${installCmd}
+SourceFiles=SourceFiles
+
+[SourceFiles]
+SourceFiles0=${payloadDir.absolutePath}
+
+[SourceFiles0]
+install.cmd=
+install.ps1=
+uninstall.cmd=
+uninstall.ps1=
+SportsCaptionsServer.zip=
+"""
+	}
+}
+
+tasks.register('windowsInstaller', Exec) {
+	onlyIf { isWindows }
+	dependsOn tasks.named('generateWindowsInstallerSed')
+	commandLine 'cmd', '/c', 'iexpress.exe', '/N', layout.buildDirectory.file('installer/installer.sed').get().asFile.absolutePath
+}
+
+tasks.named('assemble') {
+	dependsOn tasks.named('distZip')
+	if (isWindows) {
+		dependsOn tasks.named('windowsInstaller')
+	}
 }

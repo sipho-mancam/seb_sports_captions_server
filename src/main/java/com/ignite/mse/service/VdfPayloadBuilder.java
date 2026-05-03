@@ -102,7 +102,7 @@ public class VdfPayloadBuilder {
 
         String normalizedWhitespace = value.replaceAll("\\s+", " ").trim();
         return normalizedWhitespace
-            .replaceAll("[^\\p{IsAlphabetic}\\p{IsDigit} -]", " ")
+            .replaceAll("[^\\p{IsAlphabetic}\\p{IsDigit} % -]", " ")
                 .toUpperCase(Locale.ROOT);
     }
 

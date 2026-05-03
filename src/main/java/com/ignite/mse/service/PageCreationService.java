@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.w3c.dom.Document;
@@ -25,6 +26,8 @@ import org.w3c.dom.NodeList;
 
 @Service
 public class PageCreationService {
+
+    private static final AtomicLong SLUG_COUNTER = new AtomicLong();
 
     private final AtomFeedClient feedClient;
     private final VdfInspector vdfInspector;
@@ -93,7 +96,7 @@ public class PageCreationService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Invalid model URI: expected a /models/vdf/ URI.");
         }
 
-        String slug = buildSlug(templateName);
+        String slug = buildSlug();
         VdfPayloadBuilder.PayloadBuildResult payloadBuildResult = payloadBuilder.buildPayloadResult(modelUri, fieldValues);
         String payloadXml = payloadBuildResult.payloadXml();
         AtomFeedClient.HttpExchangeResponse response = elementClient.postElement(elementCollectionUri, payloadXml, slug);
@@ -174,9 +177,8 @@ public class PageCreationService {
         return uri != null && uri.contains("/models/vdf/");
     }
 
-    private String buildSlug(String templateName) {
-        String base = templateName == null || templateName.isBlank() ? "Untitled" : templateName.trim();
-        return "5" + base;
+    private String buildSlug() {
+        return Long.toString(SLUG_COUNTER.incrementAndGet());
     }
 
     private void dumpPayloadIfCreated(String templateName, String payloadXml, int statusCode) {

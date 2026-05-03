@@ -1,0 +1,112 @@
+<payload xmlns="http://www.vizrt.com/types"
+    model="http://localhost:8580/models/vdf/storage/shows/%7B3242C5CA-9E3C-49C0-A17F-DF1DF53F0B71%7D/mastertemplates/5006">
+    <field name="2011">
+        <value>C:\Users\SiphoMancam\OneDrive - Seb4vsion PTY Ltd (Ignite
+            Customer)\Desktop\investec_blob\image_assets\teams\LOGO_Leinster Rugby_POS.png</value>
+    </field>
+    <field name="2012">
+        <value>LEINSTER RUGBY</value>
+    </field>
+    <field name="2013">
+        <value>22</value>
+    </field>
+    <field name="2021">
+        <value>C:\Users\SiphoMancam\OneDrive - Seb4vsion PTY Ltd (Ignite
+            Customer)\Desktop\investec_blob\image_assets\teams\LOGO_RC Toulon.png</value>
+    </field>
+    <field name="2022">
+        <value>TOULON</value>
+    </field>
+    <field name="2023">
+        <value>11</value>
+    </field>
+    <field name="2031">
+        <value>SECOND HALF</value>
+    </field>
+    <field name="3011">
+        <value>C:\Users\SiphoMancam\OneDrive - Seb4vsion PTY Ltd (Ignite
+            Customer)\Desktop\investec_blob\image_assets\teams\LOGO_Leinster Rugby_POS.png</value>
+    </field>
+    <field name="3012">
+        <value>C:\Users\SiphoMancam\OneDrive - Seb4vsion PTY Ltd (Ignite
+            Customer)\Desktop\investec_blob\image_assets\teams\LOGO_RC Toulon.png</value>
+    </field>
+    <field name="4000">
+        <value>IN-PLAY</value>
+    </field>
+    <field name="4101">
+        <value>PERCENT POSSESSION</value>
+    </field>
+    <field name="4111">
+        <value>53 </value>
+    </field>
+    <field name="4112">
+        <value></value>
+    </field>
+    <field name="4121">
+        <value>47 </value>
+    </field>
+    <field name="4122">
+        <value></value>
+    </field>
+    <field name="4201">
+        <value>PERCENT TERRITORY</value>
+    </field>
+    <field name="4211">
+        <value>57 </value>
+    </field>
+    <field name="4212">
+        <value></value>
+    </field>
+    <field name="4221">
+        <value>43 </value>
+    </field>
+    <field name="4222">
+        <value></value>
+    </field>
+    <field name="4301">
+        <value>PENALTY CONCEDED</value>
+    </field>
+    <field name="4311">
+        <value>5</value>
+    </field>
+    <field name="4312">
+        <value></value>
+    </field>
+    <field name="4321">
+        <value>9</value>
+    </field>
+    <field name="4322">
+        <value></value>
+    </field>
+    <field name="4401">
+        <value>TOTAL TURNOVERS</value>
+    </field>
+    <field name="4411">
+        <value>7</value>
+    </field>
+    <field name="4412">
+        <value></value>
+    </field>
+    <field name="4421">
+        <value>8</value>
+    </field>
+    <field name="4422">
+        <value></value>
+    </field>
+    <field name="4501">
+        <value>HANDLING ERROR</value>
+    </field>
+    <field name="4511">
+        <value>3</value>
+    </field>
+    <field name="4512">
+        <value></value>
+    </field>
+    <field name="4521">
+        <value>6</value>
+    </field>
+    <field name="4522">
+        <value></value>
+    </field>
+</payload>
